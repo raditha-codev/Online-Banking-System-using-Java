@@ -1,6 +1,10 @@
 <%
 	//Statically included at the top of every page that requires a logged-in user.
 	//The customer's identity comes only from the server-side session, never from request parameters.
+	//Account data must not be served from the browser cache after logout.
+	response.setHeader("Cache-Control", "no-store");
+	response.setHeader("Pragma", "no-cache");
+	response.setDateHeader("Expires", 0);
 	String SessionUsername = (String) session.getAttribute("Username");
 	String SessionCustomerName = (String) session.getAttribute("CustomerName");
 	if (SessionUsername == null || SessionUsername.equals("")) {
