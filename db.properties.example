@@ -1,0 +1,8 @@
+# Copy to db.properties on the web application's classpath (e.g. WEB-INF/classes/db.properties).
+# Never commit db.properties. Environment variables BANK_DB_URL, BANK_DB_USER and
+# BANK_DB_PASSWORD (and BANK_DB_DRIVER) take precedence over these values.
+db.url=jdbc:sqlserver://127.0.0.1:1433;databaseName=JavaClass;encrypt=true;
+db.user=
+db.password=
+# Optional; defaults to the SQL Server driver for jdbc:sqlserver: URLs.
+db.driver=

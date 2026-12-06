@@ -11,28 +11,6 @@ import java.util.*;
 import com.mishra.*;
 
 public class SignUpServlet extends HttpServlet {
-   private String Username, Password, Re_enterPassword, CustomerName;
-   private PrintWriter output;
-
-   //a method called automatically to initialize the servlet
-   public void init( ServletConfig config )
-      throws ServletException
-   {
-      super.init( config );
-      Username = new String("");
-      Password = new String("");
-      Re_enterPassword = new String("");
-      CustomerName = new String("");
-
-   }
-
-   //a method included in class HttpServlet to respond
-   //to post requests from a client.
-   public void doGet ( HttpServletRequest req, HttpServletResponse res )
-      throws ServletException, IOException
-   {	doPost(req, res);
-   }
-
    //a method included in class HttpServlet to respond
    //to post requests from a client.
    public void doPost ( HttpServletRequest req, HttpServletResponse res )
@@ -40,26 +18,26 @@ public class SignUpServlet extends HttpServlet {
    {
       //obtains a character-based output stream that enables
       //text data to be sent to the client
-      output = res.getWriter();
+      PrintWriter output = res.getWriter();
 
       //specifies the MIME type of the response to the browser
       res.setContentType( "text/html" );
 
       //returns the value associated with a parameter sent to
       //the servlet as part of a post request
-      Username = req.getParameter( "UsernameField" );
-      Password = req.getParameter( "PasswordField" );
-      Re_enterPassword = req.getParameter( "RePasswordField" );
-      CustomerName = req.getParameter( "NameField" );
+      String Username = req.getParameter( "UsernameField" );
+      String Password = req.getParameter( "PasswordField" );
+      String Re_enterPassword = req.getParameter( "RePasswordField" );
+      String CustomerName = req.getParameter( "NameField" );
 
       Account Acct = new Account(Username, Password, Re_enterPassword, CustomerName);
       if (Acct.signUp())
-           showSuccess();
+           showSuccess(output, Username);
       else
            output.println("Account creation failed because of existing username or invalid username. Please try again!");
    }
 
-   public void showSuccess()
+   public void showSuccess(PrintWriter output, String Username)
    {
         StringBuffer Buf = new StringBuffer();
 		Buf.append("<HTML><HEAD></HEAD>\n");
@@ -71,7 +49,7 @@ public class SignUpServlet extends HttpServlet {
 					Buf.append("<TR bgcolor='#ECFAEB'>\n");
 					   Buf.append("<TD>USERNAME:</TD>\n");
 					  Buf.append("<TD>\n");
-						  Buf.append("<INPUT TYPE='text' NAME='UserName' Value=\""+Username+"\" SIZE='15' focused>\n");
+						  Buf.append("<INPUT TYPE='text' NAME='UserName' Value=\""+HtmlUtil.escape(Username)+"\" SIZE='15' focused>\n");
 					  Buf.append("</TD>\n");
 					Buf.append("</TR>\n");
 
@@ -110,8 +88,4 @@ public class SignUpServlet extends HttpServlet {
 		output.println(Buf.toString());
    }
 
-   //this "cleanup" method is called when a servlet is terminated by the server
-   public void destroy() {
-       output.close();
-   }
-}
+}

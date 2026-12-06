@@ -1,3 +1,4 @@
+<%@ include file="AuthCheck.jspf" %>
 <!--
 /******************************************************************************
 *	Program Author: Dr. Yongming Tang for CSCI 6810 Java and the Internet	  *
@@ -8,7 +9,6 @@
 <HTML><HEAD></HEAD>
 <BODY>
     <FORM NAME="TransferForm" ACTION="/CSCI6810/Transfer.jsp" METHOD ="POST">
-        <INPUT TYPE='hidden' NAME='UserID' VALUE='<%=request.getParameter("UserID")%>'>
 
         <TABLE cellPadding=3 ALIGN='center'>
 
@@ -43,4 +43,4 @@
 </BODY>
 </HTML>
 <SCRIPT LANGUAGE='JavaScript'>
-</SCRIPT>
+</SCRIPT>

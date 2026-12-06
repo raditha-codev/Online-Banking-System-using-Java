@@ -8,7 +8,7 @@
 <%@ page import="java.io.*" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.lang.*" %>
-<%@ page import="com.mishra.*;" %>
+<%@ page import="com.mishra.*" %>
 
 <%
 	String Username = new String("");
@@ -37,7 +37,7 @@
 		<TR bgcolor='#ECFAEB'>
 		<TD>USERNAME:</TD>
 		<TD>
-		<INPUT TYPE='text' NAME='UserName' Value='<%= Username %>' SIZE='15' focused>
+		<INPUT TYPE='text' NAME='UserName' Value='<%= HtmlUtil.escape(Username) %>' SIZE='15' focused>
 		</TD>
 		</TR>
 		<TR bgcolor='#ECFAEB'>

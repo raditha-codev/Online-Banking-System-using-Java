@@ -1,0 +1,10 @@
+<%
+	//Statically included at the top of every page that requires a logged-in user.
+	//The customer's identity comes only from the server-side session, never from request parameters.
+	String SessionUsername = (String) session.getAttribute("Username");
+	String SessionCustomerName = (String) session.getAttribute("CustomerName");
+	if (SessionUsername == null || SessionUsername.equals("")) {
+		response.sendRedirect(request.getContextPath() + "/CSCI6810/login.html");
+		return;
+	}
+%>
