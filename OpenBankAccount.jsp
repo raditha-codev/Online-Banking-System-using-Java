@@ -1,3 +1,4 @@
+<%@ include file="AuthCheck.jspf" %>
 <!--
 /******************************************************************************
 *	Program Author: Dr. Yongming Tang for CSCI 6810 Java and the Internet	  *
@@ -8,7 +9,6 @@
 <HTML><HEAD></HEAD>
 <BODY>
     <FORM NAME="OpenBankAccountForm" ACTION="/CSCI6810/OpenBankAccount.jsp" METHOD ="POST">
-        <INPUT TYPE='hidden' NAME='UserID' VALUE='<%=request.getParameter("UserID")%>'>
 
         <TABLE cellPadding=3 ALIGN='center'>
 
@@ -24,9 +24,7 @@
 
             <TR bgcolor='#F1F1FD'>
                 <TD>User Name:</TD>
-                <TD>
-                   <INPUT TYPE='text' NAME='UserNameField' Value='' SIZE='15'>
-                </TD>
+                <TD><%= com.mishra.HtmlUtil.escape(SessionUsername) %></TD>
             </TR>
             <TR bgcolor='#F1F1FD'>
 	        <TD>Customer Name:</TD>
@@ -53,4 +51,4 @@
 </BODY>
 </HTML>
 <SCRIPT LANGUAGE='JavaScript'>
-</SCRIPT>
+</SCRIPT>

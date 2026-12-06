@@ -1,17 +1,9 @@
 <%@ page import="java.io.*" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.lang.*" %>
-<%@ page import="com.mishra.*;" %>
+<%@ page import="com.mishra.*" %>
 
-<%
-	String Username = new String("");
-	Username = String.valueOf(request.getAttribute("Username"));
-	//out.println("Your username is " + Username);
-	
-	String Name = new String("");
-	Name = String.valueOf(request.getAttribute("CustomerName"));
-	//out.println("Your customername is " + Name);
-%>
+<%@ include file="AuthCheck.jspf" %>
 
 <HTML>
 <HEAD>
@@ -21,18 +13,18 @@
 </STYLE>
 </HEAD>
 <BODY>
-<h4 ALIGN='center'>Welcome to your link page</h4>
+<h4 ALIGN='center'>Welcome <%= com.mishra.HtmlUtil.escape(SessionCustomerName) %></h4>
 <FORM NAME=\"LoginPage\" ACTION=\"/OnlineLoginServlet\" METHOD =\"POST\">
 <TR bgcolor='#ECFAEB'>
 <div id='navigation'>
 <ul>
-<li><A HREF='/CSCI6810/AccountOverview.jsp?UserID=<%=Username%>&CustomerName=<%=Name%>' TARGET='display'>Account Overview</A></li>
-<li><A HREF='/CSCI6810/PreOpenBankAccount.jsp?UserID=<%=Username%>&CustomerName=<%=Name%>' TARGET='display'>Open Bank Account</A></li>
-<li><A HREF='/CSCI6810/PreWithdraw.jsp?UserID=<%=Username%>&CustomerName=<%=Name%>' TARGET='display'>Withdraw</A></li>
-<li><A HREF='/CSCI6810/PreDeposit.jsp?UserID=<%=Username%>&CustomerName=<%=Name%>' TARGET='display'>Deposit</A></li>
-<li><A HREF='/CSCI6810/PreTransfer.jsp?UserID=<%=Username%>&CustomerName=<%=Name%>' TARGET='display'>Transfer</A></li>
-<li><A HREF='/CSCI6810/InquireTransactions.jsp?UserID=<%=Username%>&CustomerName=<%=Name%>' TARGET='display'>Inquire Transaction</A></li>
-<li><A HREF='/CSCI6810/' TARGET='display'>Logout</A></li>
+<li><A HREF='/CSCI6810/AccountOverview.jsp' TARGET='display'>Account Overview</A></li>
+<li><A HREF='/CSCI6810/PreOpenBankAccount.jsp' TARGET='display'>Open Bank Account</A></li>
+<li><A HREF='/CSCI6810/PreWithdraw.jsp' TARGET='display'>Withdraw</A></li>
+<li><A HREF='/CSCI6810/PreDeposit.jsp' TARGET='display'>Deposit</A></li>
+<li><A HREF='/CSCI6810/PreTransfer.jsp' TARGET='display'>Transfer</A></li>
+<li><A HREF='/CSCI6810/InquireTransactions.jsp' TARGET='display'>Inquire Transaction</A></li>
+<li><A HREF='/CSCI6810/Logout.jsp' TARGET='_top'>Logout</A></li>
 </ul>
 </div>
 </TR>
@@ -59,4 +51,4 @@ function checkInputs()
 	}
 }
 </SCRIPT>
-</HTML>
+</HTML>

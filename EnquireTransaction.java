@@ -8,10 +8,10 @@ public class EnquireTransaction {
 	private String UName, StartDate, EndDate;
 	private Vector C_Names, Rows;
 	public Vector[] FetchTransaction(String Uname,String StartDate,String EndDate) {
-		boolean done = !StartDate.equals("") && !EndDate.equals("");
+		boolean done = Uname != null && !Uname.equals("") && StartDate != null && !StartDate.equals("") && EndDate != null && !EndDate.equals("");
+		C_Names = new Vector();
+		Rows = new Vector();
 		try {
-			Vector C_Names = new Vector();
-			Vector Rows = new Vector();
 			if (done)
 			{
 			  C_Names.addElement("Trans_Number");
@@ -24,9 +24,11 @@ public class EnquireTransaction {
 
 			  DBConnection ToDB = new DBConnection();
 			  Connection DBConn = ToDB.openConn();
-			  Statement stmt = DBConn.createStatement();
-			  String SQL_Command = " SELECT * FROM Transactions WHERE CustomerID = '"+UName+"' AND TransactionDate BETWEEN '"+StartDate+"' AND '"+EndDate+"'";
-	          ResultSet rslt = stmt.executeQuery(SQL_Command);
+			  PreparedStatement stmt = DBConn.prepareStatement("SELECT * FROM Transactions WHERE CustomerID = ? AND TransactionDate BETWEEN ? AND ?");
+			  stmt.setString(1, Uname);
+			  stmt.setString(2, StartDate);
+			  stmt.setString(3, EndDate);
+			  ResultSet rslt = stmt.executeQuery();
 	          ResultSetMetaData rsmd = rslt.getMetaData();
 	          while(rslt.next())
 	          {

@@ -49,16 +49,17 @@ public class Transaction
 						    if (done) {
 						        DBConnection ToDB = new DBConnection(); //Have a connection to the DB
 						        Connection DBConn = ToDB.openConn();
-						        Statement Stmt = DBConn.createStatement();
-						        String SQL_Command;
+						        PreparedStatement Select = DBConn.prepareStatement("SELECT TransactionNumber FROM Transactions WHERE TransactionNumber = ?");
 						        while(done) {
 									Random rand = new Random();
 									int n = rand.nextInt(9999) + 1000;
 									TransactionNumber = Integer.toString(n);
-						        	SQL_Command = "SELECT TransactionNumber FROM Transactions WHERE TransactionNumber ='"+TransactionNumber+"'"; //SQL query command
-						        	ResultSet Rslt = Stmt.executeQuery(SQL_Command); //Inquire if the username exsits.
+									Select.setString(1, TransactionNumber);
+						        	ResultSet Rslt = Select.executeQuery(); //Inquire if the transaction number exsits.
 						        	done = Rslt.next();
+						        	Rslt.close();
 								}
+						        Select.close();
 						        if (!done) {
 									LocalTime nowTime = java.time.LocalTime.now();
 									LocalDate nowDate = java.time.LocalDate.now();
@@ -67,11 +68,19 @@ public class Transaction
 									TransactionTime = nowTime.format(formatterTime);
 									TransactionDate = nowDate.format(formatterDate);
 									//TransactionType = "Deposit";
-								    SQL_Command = "INSERT INTO Transactions(TransactionNumber, TransactionType, TransactionAmount, TransactionTime, TransactionDate, FromAccount, ToAccount, CustomerID)"+
-								                  " VALUES ('"+TransactionNumber+"','"+TransactionType+"','"+Amount+"','"+TransactionTime+"', '"+TransactionDate+"', '"+FromAccount+"', '"+ToAccount+"', '"+CustomerID+"')"; //Save the username, password and Name
-								    Stmt.executeUpdate(SQL_Command);
+								    PreparedStatement Insert = DBConn.prepareStatement("INSERT INTO Transactions(TransactionNumber, TransactionType, TransactionAmount, TransactionTime, TransactionDate, FromAccount, ToAccount, CustomerID)"+
+								                  " VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+								    Insert.setString(1, TransactionNumber);
+								    Insert.setString(2, TransactionType);
+								    Insert.setFloat(3, Amount);
+								    Insert.setString(4, TransactionTime);
+								    Insert.setString(5, TransactionDate);
+								    Insert.setString(6, FromAccount);
+								    Insert.setString(7, ToAccount);
+								    Insert.setString(8, CustomerID);
+								    Insert.executeUpdate();
+								    Insert.close();
 							    }
-							    Stmt.close();
 							    ToDB.closeConn();
 							}
 						}
@@ -97,12 +106,16 @@ public class Transaction
 						boolean done;
 
 						try {
-							done = !Startdate.equals("") && !Enddate.equals("");
+							done = UName != null && !UName.equals("") && !Startdate.equals("") && !Enddate.equals("");
+							if (!done)
+								return TransStore;
 					        DBConnection ToDB = new DBConnection(); //Have a connection to the DB
 					        Connection DBConn = ToDB.openConn();
-					        Statement Stmt = DBConn.createStatement();
-					        String SQL_Command = "SELECT * FROM Transactions WHERE TransactionDate BETWEEN '"+Startdate+ "' AND '"+Enddate+ "'"; //SQL query command
-					        ResultSet Rslt = Stmt.executeQuery(SQL_Command);
+					        PreparedStatement Stmt = DBConn.prepareStatement("SELECT * FROM Transactions WHERE CustomerID = ? AND TransactionDate BETWEEN ? AND ?");
+					        Stmt.setString(1, UName);
+					        Stmt.setString(2, Startdate);
+					        Stmt.setString(3, Enddate);
+					        ResultSet Rslt = Stmt.executeQuery();
 					        while (Rslt.next()) {
 								Vector Column_Names = new Vector();
 
@@ -122,6 +135,8 @@ public class Transaction
 									Column_Names.add(6, ToAcc);
 									TransStore.add(Column_Names);
 							}
+					        Stmt.close();
+					        ToDB.closeConn();
 						}
 					    catch(SQLException e)
 					    {
@@ -143,4 +158,4 @@ public class Transaction
 				}
 
 
-}
+}
