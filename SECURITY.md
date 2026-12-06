@@ -16,7 +16,7 @@ This pass fixed the three most critical OWASP findings:
 ## Remaining gaps (not addressed in this pass)
 
 - **Transport security (A02).** No TLS. Serve only over HTTPS, set `encrypt=true` on the JDBC URL, and mark the session cookie `Secure`.
-- **CSRF (A01).** State-changing forms (deposit, withdraw, transfer, open account, sign-up) have no anti-CSRF token, and there is no `SameSite` cookie attribute.
+- **CSRF (A01).** State-changing forms (deposit, withdraw, transfer, open account, sign-up), login and logout have no anti-CSRF token or Origin check (login CSRF and forced logout are possible), and there is no `SameSite` cookie attribute.
 - **MFA (A07).** Single-factor password login only.
 - **Brute-force protection (A07).** No rate limiting, account lockout or delay on failed logins.
 - **Password policy (A07).** No minimum length or breached-password check.

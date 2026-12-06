@@ -4,7 +4,7 @@
 	String SessionUsername = (String) session.getAttribute("Username");
 	String SessionCustomerName = (String) session.getAttribute("CustomerName");
 	if (SessionUsername == null || SessionUsername.equals("")) {
-		response.sendRedirect(request.getContextPath() + "/CSCI6810/login.html");
+		response.sendRedirect("/CSCI6810/login.html");
 		return;
 	}
 %>
